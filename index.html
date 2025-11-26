@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Convite Interativo - Casamento</title>
+  <style>
+    :root {
+      --bg: #fff8f4;
+      --accent: #c06c84;
+      --accent-2: #f67280;
+      --text: #3b2f2f;
+      --card: #ffffff;
+      --glass: rgba(255,255,255,0.7);
+      --snake-body: #f67280; /* Coração vermelho para o corpo */
+      --food: #c06c84;       /* Coração rosa para a comida */
+    }
+    * {
+      box-sizing: border-box;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--bg), #fff);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      width: 100%;
+      max-width: 980px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 20px;
+      box-shadow: 0 8px 20px rgba(198, 108, 132, 0.2);
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+    p.lead {
+      margin: 0;
+      color: #6b5259;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(40, 20, 20, 0.06);
+    }
+
+    #game {
+      height: 420px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fff, #fff0f3);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .ground {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 90px;
+      background: linear-gradient(180deg, #ffeef2, #ffdfe9);
+      box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.03);
+    }
+
+    #couple {
+      position: absolute;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      font-size: 24px;
+      transition: left 0.1s linear, top 0.1s linear;
+    }
+    .person {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .snake-segment {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      font-size: 24px;
+      color: var(--snake-body);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: left 0.1s linear, top 0.1s linear;
+    }
+
+    .food {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      font-size: 24px;
+      color: var(--food);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+
+    .clouds {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 12px;
+      height: 220px;
+      pointer-events: none;
+    }
+    .cloud {
+      position: absolute;
+      top: 24px;
+      padding: 12px 18px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+    }
+    .hearts {
+      font-weight: 700;
+    }
+    .hint {
+      color: #85606a;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 50;
+      padding: 18px;
+    }
+    .modal-card {
+      background: white;
+      border-radius: 12px;
+      padding: 22px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+    }
+    .invite-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .invite-hero {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .invite-text {
+      margin-top: 8px;
+      color: #5b4146;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    button {
+      border: 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #9b7a83;
+    }
+
+    @media (max-width: 720px) {
+      #game { height: 360px; }
+      .person { width: 64px; height: 64px; font-size: 28px; }
+      .logo { width: 56px; height: 56px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">❤❤</div>
+      <div>
+        <h1>Convite Interativo - Casamento</h1>
+        <p class="lead">Jogue e descubra os detalhes do nosso grande dia ✨</p>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="hud">
+        <div class="hearts">Corações coletados: <span id="count">0</span>/5</div>
+        <div class="hint">Use as setas ou deslize para mover o casal e coletar corações</div>
+      </div>
+
+      <div id="game" aria-label="Área do jogo">
+        <div class="clouds" id="clouds"></div>
+        <div id="couple">
+          <div class="person">👩‍❤️‍👨</div>
+        </div>
+        <div class="ground"></div>
+      </div>
+
+      <footer>
+        <div>Toque ou clique nas setas para mover — disponível em celular e desktop</div>
+        <div>Desenvolvido por você ❤️</div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" style="display: none;">
+    <div class="modal-card">
+      <div class="invite-title">
+        <div style="width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">❤</div>
+        <div>
+          <div class="invite-hero">Vamos casar!</div>
+          <div class="invite-text">Denis &amp; Ingrid — 12 de Abril de 2026 — Igreja das Flores, Campinas</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        Estamos muito felizes em convidar você para comemorar conosco. Confirme sua presença e baixe o convite para guardar.
+      </div>
+
+      <div class="buttons">
+        <button id="download" class="btn-primary">Baixar convite (PNG)</button>
+        <button id="rsvp" class="btn-ghost">Confirmar presença</button>
+      </div>
+
+      <div style="margin-top: 14px; color: #80606a; font-size: 14px;">
+        Dica: edite o texto do convite diretamente no arquivo HTML para alterar nomes, data e local.
+      </div>
+    </div>
+  </div>
+
+  <canvas id="exportCanvas" width="1200" height="675" style="display: none;"></canvas>
+
+  <script src="game.js"></script>
+</body>
+</html>
